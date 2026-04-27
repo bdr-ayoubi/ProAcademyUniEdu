@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظام الأكاديمي التعليمي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#0A0E17',card:'#121A2B',surface:'#182338',primary:'#00BFA6','primary-dark':'#008E7E',accent:'#FFB74D','accent-dark':'#E09830',muted:'#6B7D95',border:'#1E2D45',danger:'#EF4444',success:'#22C55E',warning:'#F59E0B'},fontFamily:{cairo:['Cairo','sans-serif']}}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#0A0E17;color:#E4EBF5;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#121A2B}::-webkit-scrollbar-thumb{background:#1E2D45;border-radius:3px}
+.login-bg{position:fixed;inset:0;background:#0A0E17;overflow:hidden;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.25;animation:orbFloat 10s ease-in-out infinite}
+.orb-1{width:500px;height:500px;background:#00BFA6;top:-150px;right:-100px}
+.orb-2{width:350px;height:350px;background:#FFB74D;bottom:-100px;left:-80px;animation-delay:-4s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-40px) scale(1.08)}66%{transform:translate(-30px,30px) scale(.92)}}
+.login-card{backdrop-filter:blur(20px);background:rgba(18,26,43,.85);border:1px solid rgba(0,191,166,.15);box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.input-field{background:#0A0E17;border:1px solid #1E2D45;color:#E4EBF5;transition:all .3s}
+.input-field:focus{border-color:#00BFA6;box-shadow:0 0 0 3px rgba(0,191,166,.15);outline:none}
+.btn-primary{background:linear-gradient(135deg,#00BFA6,#008E7E);color:#fff;font-weight:600;transition:all .3s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,191,166,.3)}
+.btn-secondary{background:#1E2D45;color:#E4EBF5;font-weight:500;transition:all .3s;border:1px solid #2A3F52;cursor:pointer}
+.btn-secondary:hover{background:#2A3F52}
+.btn-danger{background:linear-gradient(135deg,#EF4444,#DC2626);color:#fff;font-weight:600;transition:all .3s;border:none;cursor:pointer}
+.btn-danger:hover{transform:translateY(-1px);box-shadow:0 5px 15px rgba(239,68,68,.3)}
+.btn-accent{background:linear-gradient(135deg,#FFB74D,#E09830);color:#0A0E17;font-weight:700;transition:all .3s;border:none;cursor:pointer}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,183,77,.3)}
+.btn-download{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;font-weight:600;transition:all .3s;border:none;cursor:pointer}
+.btn-download:hover{transform:translateY(-1px);box-shadow:0 5px 15px rgba(34,197,94,.3)}
+.sidebar{background:linear-gradient(180deg,#0F1825,#0A0E17);border-left:1px solid #1E2D45;transition:all .3s}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:10px;transition:all .3s;color:#6B7D95;cursor:pointer;font-size:.9rem}
+.sidebar-link:hover{background:rgba(0,191,166,.08);color:#E4EBF5}
+.sidebar-link.active{background:rgba(0,191,166,.15);color:#00BFA6;font-weight:600;border-right:3px solid #00BFA6}
+.data-card{background:#121A2B;border:1px solid #1E2D45;border-radius:16px;transition:all .3s}
+.stat-card{background:linear-gradient(135deg,#121A2B,#182338);border:1px solid #1E2D45;border-radius:16px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:0 0 0 80px;opacity:.15}
+.stat-card.teal::before{background:#00BFA6}.stat-card.amber::before{background:#FFB74D}.stat-card.red::before{background:#EF4444}.stat-card.green::before{background:#22C55E}
+.data-table{width:100%;border-collapse:separate;border-spacing:0}
+.data-table th{background:#182338;color:#6B7D95;font-weight:600;font-size:.78rem;padding:10px 14px;text-align:right;border-bottom:1px solid #1E2D45}
+.data-table td{padding:10px 14px;border-bottom:1px solid rgba(30,45,69,.5);font-size:.85rem}
+.data-table tr:hover td{background:rgba(0,191,166,.03)}
+.toast{padding:14px 20px;border-radius:12px;color:#fff;font-weight:500;font-size:.88rem;animation:toastIn .4s ease;backdrop-filter:blur(10px);display:flex;align-items:center;gap:10px;min-width:280px}
+.toast-success{background:rgba(34,197,94,.9)}.toast-error{background:rgba(239,68,68,.9)}.toast-warning{background:rgba(245,158,11,.9)}.toast-info{background:rgba(0,191,166,.9)}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toastOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+.modal-overlay{background:rgba(0,0,0,.6);backdrop-filter:blur(5px)}
+.modal-box{background:#121A2B;border:1px solid #1E2D45;border-radius:20px;box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.chat-bubble{max-width:80%;padding:12px 16px;border-radius:16px;font-size:.88rem;line-height:1.7;animation:bubbleIn .3s ease}
+.chat-user{background:rgba(0,191,166,.15);border:1px solid rgba(0,191,166,.2);border-bottom-right-radius:4px;margin-left:auto}
+.chat-ai{background:rgba(24,35,56,.9);border:1px solid #1E2D45;border-bottom-left-radius:4px;margin-right:auto}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.typing-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6B7D95;animation:typingBounce .6s ease-in-out infinite;margin:0 2px}
+.typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.schedule-cell{background:#121A2B;border:1px solid #1E2D45;border-radius:10px;padding:10px;min-height:80px;transition:all .3s}
+.schedule-cell.has-course{background:linear-gradient(135deg,rgba(0,191,166,.1),rgba(0,191,166,.05));border-color:rgba(0,191,166,.25)}
+.fade-in{animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.glow-line{height:2px;background:linear-gradient(90deg,transparent,#00BFA6,transparent);animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.3}50%{opacity:1}}
+.badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.badge-success{background:rgba(34,197,94,.15);color:#22C55E;border:1px solid rgba(34,197,94,.2)}
+.badge-danger{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.2)}
+.badge-warning{background:rgba(245,158,11,.15);color:#F59E0B;border:1px solid rgba(245,158,11,.2)}
+.badge-primary{background:rgba(0,191,166,.15);color:#00BFA6;border:1px solid rgba(0,191,166,.2)}
+.badge-accent{background:rgba(255,183,77,.15);color:#FFB74D;border:1px solid rgba(255,183,77,.2)}
+select.input-field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236B7D95' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center}
+select.input-field option{background:#121A2B;color:#E4EBF5}
+.file-drop{border:2px dashed #1E2D45;border-radius:14px;padding:24px;text-align:center;transition:all .3s;cursor:pointer;position:relative}
+.file-drop:hover,.file-drop.drag-over{border-color:#00BFA6;background:rgba(0,191,166,.05)}
+.file-drop input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-info{display:flex;align-items:center;gap:8px;background:#0A0E17;border:1px solid #1E2D45;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:.82rem}
+.upload-progress{height:4px;background:#1E2D45;border-radius:4px;overflow:hidden;margin-top:8px}
+.upload-progress-bar{height:100%;background:linear-gradient(90deg,#00BFA6,#22C55E);border-radius:4px;transition:width .3s}
+.path-tag{background:#0A0E17;border:1px solid #1E2D45;border-radius:8px;padding:3px 10px;font-family:'Courier New',monospace;font-size:.7rem;color:#00BFA6;direction:ltr;display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.db-status{display:flex;align-items:center;gap:6px;font-size:.7rem;padding:4px 10px;border-radius:8px}
+.db-status.connected{background:rgba(34,197,94,.1);color:#22C55E;border:1px solid rgba(34,197,94,.2)}
+.db-status.fallback{background:rgba(245,158,11,.1);color:#F59E0B;border:1px solid rgba(245,158,11,.2)}
+.db-status.disconnected{background:rgba(239,68,68,.1);color:#EF4444;border:1px solid rgba(239,68,68,.2)}
+.file-tree-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;transition:all .2s;cursor:default}
+.file-tree-item:hover{background:rgba(0,191,166,.05)}
+.file-tree-folder{color:#FFB74D;font-weight:700;font-size:.85rem}
+.file-tree-file{color:#E4EBF5;font-size:.82rem}
+@media(max-width:768px){.sidebar{position:fixed;z-index:40;transform:translateX(100%);width:260px}.sidebar.open{transform:translateX(0)}}
+</style>
+</head>
+<body>
+
+<div id="toastContainer" class="fixed top-4 left-4 z-[100] flex flex-col gap-2"></div>
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center">
+<div class="modal-overlay absolute inset-0" onclick="closeModal()"></div>
+<div class="modal-box relative p-6 max-w-md w-full mx-4">
+<h3 id="modalTitle" class="text-lg font-bold text-white mb-2"></h3>
+<p id="modalMessage" class="text-muted text-sm mb-6 leading-relaxed"></p>
+<div class="flex gap-3 justify-end">
+<button onclick="confirmModal()" class="btn-danger px-5 py-2 rounded-xl text-sm">تأكيد</button>
+<button onclick="closeModal()" class="btn-secondary px-5 py-2 rounded-xl text-sm">إلغاء</button></div></div></div>
+
+<!-- صفحة الدخول -->
+<div id="loginPage" class="min-h-screen flex items-center justify-center relative">
+<div class="login-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<div class="login-card rounded-3xl p-8 w-full max-w-md relative z-10 fade-in">
+<div class="text-center mb-8">
+<div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center mb-4 shadow-lg shadow-primary/20"><i class="fas fa-graduation-cap text-3xl text-white"></i></div>
+<h1 class="text-2xl font-bold text-white mb-1">النظام الأكاديمي</h1>
+<p class="text-muted text-sm">سجل دخولك للمتابعة</p></div>
+<div class="space-y-4">
+<div><label class="block text-sm text-muted mb-2">البريد الإلكتروني</label><input id="loginEmail" type="email" class="input-field w-full px-4 py-3 rounded-xl text-sm" placeholder="example@uni.edu"></div>
+<div><label class="block text-sm text-muted mb-2">كلمة المرور</label><input id="loginPassword" type="password" class="input-field w-full px-4 py-3 rounded-xl text-sm" placeholder="••••••••"></div>
+<button onclick="handleLogin()" class="btn-primary w-full py-3 rounded-xl text-sm mt-2">تسجيل الدخول</button></div>
+<div class="mt-6 pt-5 border-t border-border">
+<p class="text-muted text-xs mb-3 text-center">حسابات تجريبية:</p>
+<div class="grid grid-cols-3 gap-2 text-xs">
+<div class="bg-bg rounded-lg p-2 text-center cursor-pointer hover:border-primary border border-transparent transition-all" onclick="fillLogin('ahmed@uni.edu','1234')"><div class="text-primary font-bold mb-1">أستاذ</div><div class="text-muted">ahmed@uni.edu</div></div>
+<div class="bg-bg rounded-lg p-2 text-center cursor-pointer hover:border-accent border border-transparent transition-all" onclick="fillLogin('sara@uni.edu','1234')"><div class="text-accent font-bold mb-1">طالبة</div><div class="text-muted">sara@uni.edu</div></div>
+<div class="bg-bg rounded-lg p-2 text-center cursor-pointer hover:border-danger border border-transparent transition-all" onclick="fillLogin('admin@uni.edu','1234')"><div class="text-danger font-bold mb-1">مدير</div><div class="text-muted">admin@uni.edu</div></div>
+</div></div></div></div>
+
+<!-- لوحة التحكم -->
+<div id="dashboard" class="hidden min-h-screen flex">
+<aside id="sidebar" class="sidebar w-64 min-h-screen flex flex-col p-4 shrink-0">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center"><i class="fas fa-graduation-cap text-white text-sm"></i></div>
+<div><div class="text-sm font-bold text-white">الأكاديمي</div><div id="sidebarRole" class="text-xs text-primary"></div></div></div>
+<nav id="sidebarNav" class="flex-1 space-y-1"></nav>
+<div class="mt-auto pt-4 border-t border-border">
+<div class="flex items-center gap-3 px-2 mb-3">
+<div id="userAvatar" class="w-9 h-9 rounded-full bg-surface flex items-center justify-center text-sm font-bold text-primary"></div>
+<div><div id="userName" class="text-sm font-semibold text-white"></div><div id="userBranch" class="text-xs text-muted"></div></div></div>
+<button onclick="handleLogout()" class="sidebar-link w-full text-danger hover:bg-danger/10"><i class="fas fa-sign-out-alt"></i><span>تسجيل الخروج</span></button></div></aside>
+<button id="menuToggle" class="fixed top-4 right-4 z-50 md:hidden w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center text-muted" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+<div class="flex-1 flex flex-col min-h-screen overflow-hidden">
+<header class="bg-card/80 backdrop-blur-lg border-b border-border px-6 py-4 flex items-center justify-between shrink-0">
+<div><h2 id="pageTitle" class="text-lg font-bold text-white"></h2><p id="pageSubtitle" class="text-xs text-muted mt-0.5"></p></div>
+<div class="flex items-center gap-3">
+<div id="dbStatusBadge" class="db-status disconnected"><i class="fas fa-database"></i><span>بانتظار</span></div>
+<div id="headerBadge" class="badge badge-primary text-xs"></div></div></header>
+<div class="glow-line"></div>
+<main id="mainContent" class="flex-1 p-6 overflow-y-auto"></main></div></div>
+
+<script>
+// ================================================================
+// نظام الملفات - OPFS (مسارات حقيقية) + IndexedDB (بديل)
+// ================================================================
+const FileStorage = {
+  root: null,
+  type: 'none', // 'opfs' أو 'indexeddb'
+  idb: null,
+
+  // تهيئة نظام التخزين
+  async init() {
+    // الأولوية: OPFS - نظام ملفات حقيقي بمسارات
+    try {
+      if ('storage' in navigator && 'getDirectory' in navigator.storage) {
+        this.root = await navigator.storage.getDirectory();
+        this.type = 'opfs';
+        console.log('✅ OPFS نشط - نظام ملفات بمسارات حقيقية');
+        return 'opfs';
+      }
+    } catch (e) { console.warn('OPFS غير متاح:', e) }
+
+    // البديل: IndexedDB
+    try {
+      this.idb = await new Promise((res, rej) => {
+        const req = indexedDB.open('AcadFilesDB', 1);
+        req.onupgradeneeded = e => e.target.result.createObjectStore('files', { keyPath: 'path' });
+        req.onsuccess = e => res(e.target.result);
+        req.onerror = e => rej(e.target.error);
+      });
+      this.type = 'indexeddb';
+      console.log('✅ IndexedDB نشط -  للتخزين');
+      return 'indexeddb';
+    } catch (e) { console.error('لا يوجد تخزين متاح:', e) }
+    this.type = 'none'; return 'none';
+  },
+
+  // إنشاء اسم ملف آمن للمسار
+  safeName(name) {
+    return name.replace(/[^a-zA-Z0-9._\-\u0600-\u06FF]/g, '_');
+  },
+
+  // حفظ ملف بمسار كامل مثل: uploads/materials/محاضرة_1.pdf
+  async saveFile(path, file) {
+    if (this.type === 'opfs') return this._opfsSave(path, file);
+    if (this.type === 'indexeddb') return this._idbSave(path, file);
+    throw new Error('لا يوجد نظام تخزين متاح');
+  },
+
+  async _opfsSave(path, file) {
+    const parts = path.split('/');
+    let dir = this.root;
+    // إنشاء المجلدات بالتسلسل
+    for (let i = 0; i < parts.length - 1; i++) {
+      dir = await dir.getDirectoryHandle(this.safeName(parts[i]), { create: true });
+    }
+    const fileName = this.safeName(parts[parts.length - 1]);
+    const handle = await dir.getFileHandle(fileName, { create: true });
+    const writable = await handle.createWritable();
+    await writable.write(file);
+    await writable.close();
+  },
+
+  async _idbSave(path, file) {
+    const buffer = await file.arrayBuffer();
+    const tx = this.idb.transaction('files', 'readwrite');
+    tx.objectStore('files').put({ path, data: buffer, name: file.name, type: file.type, size: file.size });
+    return new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = e => rej(e.target.error) });
+  },
+
+  // قراءة ملف من مسار
+  async getFile(path) {
+    if (this.type === 'opfs') return this._opfsGet(path);
+    if (this.type === 'indexeddb') return this._idbGet(path);
+    return null;
+  },
+
+  async _opfsGet(path) {
+    const parts = path.split('/');
+    let dir = this.root;
+    for (let i = 0; i < parts.length - 1; i++) {
+      dir = await dir.getDirectoryHandle(this.safeName(parts[i]));
+    }
+    const handle = await dir.getFileHandle(this.safeName(parts[parts.length - 1]));
+    return await handle.getFile();
+  },
+
+  async _idbGet(path) {
+    const tx = this.idb.transaction('files', 'readonly');
+    const req = tx.objectStore('files').get(path);
+    return new Promise((res, rej) => {
+      req.onsuccess = () => {
+        const r = req.result;
+        if (!r) return res(null);
+        res(new Blob([r.data], { type: r.type || 'application/octet-stream' }));
+      };
+      req.onerror = e => rej(e.target.error);
+    });
+  },
+
+  // حذف ملف
+  async deleteFile(path) {
+    if (this.type === 'opfs') return this._opfsDelete(path);
+    if (this.type === 'indexeddb') return this._idbDelete(path);
+  },
+
+  async _opfsDelete(path) {
+    try {
+      const parts = path.split('/');
+      let dir = this.root;
+      for (let i = 0; i < parts.length - 1; i++) {
+        dir = await dir.getDirectoryHandle(this.safeName(parts[i]));
+      }
+      await dir.removeEntry(this.safeName(parts[parts.length - 1]));
+    } catch (e) { console.warn('حذف OPFS:', e) }
+  },
+
+  async _idbDelete(path) {
+    const tx = this.idb.transaction('files', 'readwrite');
+    tx.objectStore('files').delete(path);
+    return new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = e => rej(e.target.error) });
+  },
+
+  // التحقق من وجود ملف
+  async hasFile(path) {
+    try { const f = await this.getFile(path); return !!f } catch { return false }
+  },
+
+  // عرض شجرة الملفات
+  async listTree() {
+    if (this.type === 'opfs') return this._opfsTree(this.root, 'uploads');
+    if (this.type === 'indexeddb') return this._idbTree();
+    return [];
+  },
+
+  async _opfsTree(dir, prefix) {
+    const items = [];
+    try {
+      for await (const entry of dir.values()) {
+        const name = entry.name;
+        if (entry.kind === 'directory') {
+          const children = await this._opfsTree(entry, prefix + '/' + name);
+          items.push({ type: 'folder', name, path: prefix + '/' + name, children });
+        } else {
+          items.push({ type: 'file', name, path: prefix + '/' + name });
+        }
+      }
+    } catch (e) {}
+    return items;
+  },
+
+  async _idbTree() {
+    const tx = this.idb.transaction('files', 'readonly');
+    const store = tx.objectStore('files');
+    const req = store.openCursor();
+    const files = [];
+    return new Promise(res => {
+      req.onsuccess = e => {
+        const cur = e.target.result;
+        if (cur) { files.push({ type: 'file', name: cur.value.name, path: cur.value.path }); cur.continue() }
+        else {
+          // بناء شجرة من المسارات
+          const tree = [];
+          files.forEach(f => {
+            const parts = f.path.split('/');
+            let current = tree;
+            for (let i = 0; i < parts.length; i++) {
+              let found = current.find(x => x.name === parts[i]);
+              if (!found) {
+                found = i === parts.length - 1
+                  ? { type: 'file', name: parts[i], path: f.path }
+                  : { type: 'folder', name: parts[i], path: parts.slice(0, i + 1).join('/'), children: [] };
+                current.push(found);
+              }
+              if (found.children) current = found.children;
+            }
+          });
+          res(tree);
+        }
+      };
+      req.onerror = () => res([]);
+    });
+  },
+
+  // إجمالي حجم التخزين
+  async totalSize() {
+    const tree = await this.listTree();
+    let total = 0;
+    const countSize = async (items) => {
+      for (const item of items) {
+        if (item.type === 'file') {
+          try { const f = await this.getFile(item.path); if (f) total += f.size } catch {}
+        }
+        if (item.children) await countSize(item.children);
+      }
+    };
+    await countSize(tree);
+    return total;
+  },
+
+  // عدد الملفات
+  async fileCount() {
+    const tree = await this.listTree();
+    let count = 0;
+    const c = (items) => { for (const i of items) { if (i.type === 'file') count++; if (i.children) c(i.children) } };
+    c(tree); return count;
+  }
+};
+
+// تنزيل ملف من مسار
+async function downloadFromPath(path, fallbackName) {
+  try {
+    const file = await FileStorage.getFile(path);
+    if (!file) { showToast('الملف غير موجود: ' + path, 'error'); return }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url; a.download = file.name || fallbackName || path.split('/').pop();
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast('جاري التنزيل...', 'info');
+  } catch (err) { showToast('خطأ بالتنزيل: ' + err.message, 'error') }
+}
+
+// تنسيق الحجم
+function formatSize(b) { if (!b || b < 1024) return (b || 0) + ' B'; if (b < 1048576) return (b / 1024).toFixed(1) + ' KB'; return (b / 1048576).toFixed(1) + ' MB' }
+function fileIcon(t) {
+  const m = { PDF:'fa-file-pdf text-danger', DOCX:'fa-file-word text-primary', DOC:'fa-file-word text-primary', PPTX:'fa-file-powerpoint text-accent', PPT:'fa-file-powerpoint text-accent', XLSX:'fa-file-excel text-success', XLS:'fa-file-excel text-success', PY:'fa-file-code text-warning', JS:'fa-file-code text-warning', ZIP:'fa-file-archive text-muted', RAR:'fa-file-archive text-muted', JPG:'fa-file-image text-accent', PNG:'fa-file-image text-accent', TXT:'fa-file-alt text-muted' };
+  return m[(t || '').toUpperCase()] || 'fa-file text-muted';
+}
+function getFileExt(n) { return (n || '').split('.').pop().toUpperCase() }
+
+// تحديث شريط حالة التخزين
+async function updateDBStatus() {
+  const badge = document.getElementById('dbStatusBadge'); if (!badge) return;
+  try {
+    if (FileStorage.type === 'none') { badge.className = 'db-status disconnected'; badge.innerHTML = '<i class="fas fa-database"></i><span>غير متصل</span>'; return }
+    const count = await FileStorage.fileCount();
+    const size = await FileStorage.totalSize();
+    const label = FileStorage.type === 'opfs' ? 'OPFS مسارات ' : 'IndexedDB ';
+    badge.className = FileStorage.type === 'opfs' ? 'db-status connected' : 'db-status fallback';
+    badge.innerHTML = `<i class="fas fa-database"></i><span>${label} | ${count} ملف | ${formatSize(size)}</span>`;
+  } catch (e) { badge.className = 'db-status disconnected'; badge.innerHTML = '<i class="fas fa-database"></i><span>خطأ</span>' }
+}
+
+// عرض شجرة الملفات كـ HTML
+function renderTree(items, depth = 0) {
+  let html = '';
+  const sorted = [...items].sort((a, b) => {
+    if (a.type === 'folder' && b.type !== 'folder') return -1;
+    if (a.type !== 'folder' && b.type === 'folder') return 1;
+    return a.name.localeCompare(b.name);
+  });
+  for (const item of sorted) {
+    const indent = depth * 20;
+    if (item.type === 'folder') {
+      html += `<div class="file-tree-item" style="padding-right:${12 + indent}px">
+        <i class="fas fa-folder text-accent"></i>
+        <span class="file-tree-folder">${item.name}</span></div>`;
+      if (item.children) html += renderTree(item.children, depth + 1);
+    } else {
+      html += `<div class="file-tree-item" style="padding-right:${12 + indent}px">
+        <i class="fas ${fileIcon(getFileExt(item.name))}"></i>
+        <span class="file-tree-file flex-1">${item.name}</span>
+        <span class="path-tag">${item.path}</span>
+        <button onclick="downloadFromPath('${item.path}','${item.name}')" class="btn-download px-2 py-0.5 rounded text-[10px] shrink-0"><i class="fas fa-download"></i></button></div>`;
+    }
+  }
+  return html;
+}
+
+// ================================================================
+// قاعدة بيانات التطبيق
+// ================================================================
+const DB = {
+  users: [
+    { id:1, name:'د. أحمد السيد', role:'professor', email:'ahmed@uni.edu', password:'1234', branch:'هندسة برمجيات' },
+    { id:2, name:'د. ليلى حسن', role:'professor', email:'layla@uni.edu', password:'1234', branch:'هندسة مدنية' },
+    { id:3, name:'سارة العلي', role:'student', email:'sara@uni.edu', password:'1234', branch:'هندسة برمجيات', year:1, hourlyRate:5000 },
+    { id:4, name:'محمد خالد', role:'student', email:'mohammed@uni.edu', password:'1234', branch:'هندسة برمجيات', year:1, hourlyRate:5000 },
+    { id:5, name:'نور الدين', role:'student', email:'nour@uni.edu', password:'1234', branch:'هندسة مدنية', year:1, hourlyRate:4500 },
+    { id:6, name:'ياسمين أحمد', role:'student', email:'yasmin@uni.edu', password:'1234', branch:'هندسة مدنية', year:1, hourlyRate:4500 },
+    { id:7, name:'المدير العام', role:'admin', email:'admin@uni.edu', password:'1234' }
+  ],
+  courses: [
+    { id:1, name:'برمجة 1', professorId:1, hours:3, category:'إجباري', branch:'هندسة برمجيات', year:1, schedule:{day:'الأحد',time:'09:00-11:00',hall:'قاعة 101'} },
+    { id:2, name:'رياضيات 1', professorId:1, hours:3, category:'إجباري', branch:'هندسة برمجيات', year:1, schedule:{day:'الاثنين',time:'09:00-11:00',hall:'قاعة 203'} },
+    { id:3, name:'فيزياء 1', professorId:1, hours:2, category:'إجباري', branch:'عام', year:1, schedule:{day:'الثلاثاء',time:'11:00-13:00',hall:'قاعة 105'} },
+    { id:4, name:'مقاومة المواد', professorId:2, hours:3, category:'إجباري', branch:'هندسة مدنية', year:1, schedule:{day:'الأربعاء',time:'09:00-11:00',hall:'قاعة 301'} },
+    { id:5, name:'رسم هندسي', professorId:2, hours:2, category:'إجباري', branch:'هندسة مدنية', year:1, schedule:{day:'الخميس',time:'09:00-11:00',hall:'مختبر الرسم'} },
+    { id:6, name:'مهارات حاسوبية', professorId:1, hours:2, category:'إجباري', branch:'عام', year:1, schedule:{day:'الأحد',time:'13:00-15:00',hall:'مختبر الحاسوب'} },
+    { id:7, name:'لغة إنجليزية', professorId:2, hours:2, category:'إجباري', branch:'عام', year:1, schedule:{day:'الاثنين',time:'13:00-15:00',hall:'قاعة 102'} }
+  ],
+  enrollments: [
+    {studentId:3,courseId:1},{studentId:3,courseId:2},{studentId:3,courseId:3},{studentId:3,courseId:6},
+    {studentId:4,courseId:1},{studentId:4,courseId:2},{studentId:4,courseId:3},{studentId:4,courseId:6},
+    {studentId:5,courseId:3},{studentId:5,courseId:4},{studentId:5,courseId:5},{studentId:5,courseId:7},
+    {studentId:6,courseId:3},{studentId:6,courseId:4},{studentId:6,courseId:5},{studentId:6,courseId:7}
+  ],
+  // filePath = المسار الكامل مثل: uploads/materials/محاضرة_1.pdf
+  materials: [
+    {id:1,courseId:1,name:'محاضرة 1 - مقدمة في البرمجة',category:'محاضرات',type:'PDF',professorId:1,date:'2025-01-15',size:'—',filePath:null},
+    {id:2,courseId:1,name:'محاضرة 2 - المتغيرات',category:'محاضرات',type:'PDF',professorId:1,date:'2025-01-22',size:'—',filePath:null},
+    {id:3,courseId:1,name:'أمثلة على الحلقات',category:'أمثلة',type:'DOCX',professorId:1,date:'2025-01-25',size:'—',filePath:null},
+    {id:4,courseId:2,name:'مرجع الرياضيات',category:'مراجع',type:'PDF',professorId:1,date:'2025-01-18',size:'—',filePath:null},
+    {id:5,courseId:3,name:'ملخص قوانين الفيزياء',category:'مراجع',type:'PDF',professorId:1,date:'2025-01-20',size:'—',filePath:null},
+    {id:6,courseId:4,name:'محاضرة 1 - الإجهاد',category:'محاضرات',type:'PDF',professorId:2,date:'2025-01-16',size:'—',filePath:null},
+    {id:7,courseId:6,name:'دليل Word و Excel',category:'مراجع',type:'PDF',professorId:1,date:'2025-01-19',size:'—',filePath:null}
+  ],
+  assignments: [
+    {id:1,courseId:1,title:'واجب 1 - حاسبة بسيطة',professorId:1,dueDate:'2025-02-15',maxGrade:30,filePath:null,fileName:''},
+    {id:2,courseId:2,title:'واجب 1 - مسائل النهايات',professorId:1,dueDate:'2025-02-20',maxGrade:30,filePath:null,fileName:''},
+    {id:3,courseId:4,title:'واجب 1 - الإجهاد والانفعال',professorId:2,dueDate:'2025-02-18',maxGrade:30,filePath:null,fileName:''}
+  ],
+  submissions: [
+    {id:1,assignmentId:1,studentId:3,fileName:'calculator.py',date:'2025-02-14',grade:27,filePath:null,size:'—'},
+    {id:2,assignmentId:1,studentId:4,fileName:'calc_program.py',date:'2025-02-13',grade:22,filePath:null,size:'—'},
+    {id:3,assignmentId:2,studentId:3,fileName:'limits_solutions.pdf',date:'2025-02-19',grade:null,filePath:null,size:'—'},
+    {id:4,assignmentId:2,studentId:4,fileName:'homework_math.pdf',date:'2025-02-18',grade:25,filePath:null,size:'—'},
+    {id:5,assignmentId:3,studentId:5,fileName:'stress_analysis.pdf',date:'2025-02-17',grade:null,filePath:null,size:'—'}
+  ],
+  grades: [
+    {studentId:3,courseId:1,midterm:22,final:33,assignments:25},
+    {studentId:3,courseId:2,midterm:18,final:28,assignments:20},
+    {studentId:4,courseId:1,midterm:15,final:25,assignments:18},
+    {studentId:4,courseId:2,midterm:20,final:35,assignments:27},
+    {studentId:5,courseId:4,midterm:10,final:15,assignments:12},
+    {studentId:6,courseId:4,midterm:24,final:36,assignments:28}
+  ]
+};
+
+let state = { currentUser:null, currentPage:'', modalCallback:null, chatHistory:[], nextMatId:8, nextAssignId:4, nextSubId:6, pendingFile:null };
+
+// دوال مساعدة
+function getUser(id){return DB.users.find(u=>u.id===id)}
+function getCourse(id){return DB.courses.find(c=>c.id===id)}
+function getProfName(id){const u=getUser(id);return u?u.name:''}
+function getStudentCourses(sid){return DB.enrollments.filter(e=>e.studentId===sid).map(e=>getCourse(e.courseId)).filter(Boolean)}
+function isEnrolled(sid,cid){return DB.enrollments.some(e=>e.studentId===sid&&e.courseId===cid)}
+function getGrade(sid,cid){return DB.grades.find(g=>g.studentId===sid&&g.courseId===cid)}
+function calcTotal(g){return g?g.midterm+g.final+g.assignments:0}
+function passStatus(t){return t>=50?'ناجح':'راسب'}
+function showToast(msg,type='success'){const c=document.getElementById('toastContainer');const t=document.createElement('div');const icons={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-triangle',info:'fa-info-circle'};t.className=`toast toast-${type}`;t.innerHTML=`<i class="fas ${icons[type]}"></i><span>${msg}</span>`;c.appendChild(t);setTimeout(()=>{t.style.animation='toastOut .4s ease forwards';setTimeout(()=>t.remove(),400)},3000)}
+function showModal(title,msg,cb){document.getElementById('modalTitle').textContent=title;document.getElementById('modalMessage').textContent=msg;state.modalCallback=cb;const m=document.getElementById('modal');m.classList.remove('hidden');m.classList.add('flex')}
+function closeModal(){const m=document.getElementById('modal');m.classList.add('hidden');m.classList.remove('flex');state.modalCallback=null}
+function confirmModal(){if(state.modalCallback)state.modalCallback();closeModal()}
+function fillLogin(e,p){document.getElementById('loginEmail').value=e;document.getElementById('loginPassword').value=p}
+
+// ================================================================
+// المصادقة والتنقل
+// ================================================================
+async function handleLogin(){
+  const email=document.getElementById('loginEmail').value.trim(),pass=document.getElementById('loginPassword').value.trim();
+  if(!email||!pass){showToast('يرجى ملء جميع الحقول','error');return}
+  const user=DB.users.find(u=>u.email===email&&u.password===pass);
+  if(!user){showToast('بيانات الدخول غير صحيحة','error');return}
+  state.currentUser=user;state.chatHistory=[];
+  document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');
+  setupDashboard();await updateDBStatus();showToast(`مرحباً ${user.name}`,'success');
+}
+function handleLogout(){state.currentUser=null;state.chatHistory=[];document.getElementById('dashboard').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('loginEmail').value='';document.getElementById('loginPassword').value=''}
+
+function setupDashboard(){
+  const u=state.currentUser;
+  document.getElementById('userName').textContent=u.name;document.getElementById('userBranch').textContent=u.branch||'الإدارة';
+  document.getElementById('userAvatar').textContent=u.name.charAt(0);
+  document.getElementById('sidebarRole').textContent={professor:'هيئة تدريس',student:'طالب',admin:'مدير'}[u.role];
+  const nav=document.getElementById('sidebarNav');let links=[];
+  if(u.role==='professor') links=[{id:'profMaterials',icon:'fa-book',label:'المواد الدراسية'},{id:'profGrades',icon:'fa-chart-bar',label:'رصد العلامات'},{id:'profAssignments',icon:'fa-tasks',label:'الواجبات'},{id:'profFiles',icon:'fa-folder-tree',label:'متصفح الملفات'}];
+  else if(u.role==='student') links=[{id:'studCourses',icon:'fa-graduation-cap',label:'موادي'},{id:'studSchedule',icon:'fa-calendar-alt',label:'الجدول'},{id:'studGrades',icon:'fa-chart-line',label:'علاماتي'},{id:'studMaterials',icon:'fa-folder-open',label:'الملفات'},{id:'studAssignments',icon:'fa-file-upload',label:'تسليم الواجبات'},{id:'studGuidance',icon:'fa-comments',label:'الإرشاد الأكاديمي'}];
+  else links=[{id:'adminReports',icon:'fa-chart-pie',label:'التقارير'},{id:'adminTuition',icon:'fa-money-bill-wave',label:'حساب الأقساط'}];
+  nav.innerHTML=links.map(l=>`<div class="sidebar-link" data-page="${l.id}" onclick="navigateTo('${l.id}')"><i class="fas ${l.icon} w-5 text-center"></i><span>${l.label}</span></div>`).join('');
+  if(links[0]) navigateTo(links[0].id);
+}
+
+async function navigateTo(page){
+  state.currentPage=page;
+  document.querySelectorAll('.sidebar-link[data-page]').forEach(l=>l.classList.toggle('active',l.dataset.page===page));
+  const T={profMaterials:['المواد الدراسية','رفع ملفات إلى مسارات التخزين'],profGrades:['رصد العلامات','تسجيل وتعديل علامات الطلاب'],profAssignments:['الواجبات','رفع ملفات الواجبات ومتابعة الحلول'],profFiles:['متصفح الملفات','شجرة الملفات المخزنة بمساراتها الحقيقية'],studCourses:['موادي','تسجيل وانسحاب'],studSchedule:['الجدول الزمني','مواعيد المحاضرات'],studGrades:['علاماتي','النتائج'],studMaterials:['الملفات والمحاضرات','تنزيل ملفات الدكاترة'],studAssignments:['تسليم الواجبات','رفع حلولك وتنزيل ملفات الواجبات'],studGuidance:['الإرشاد الأكاديمي','مساعدتك الذكية'],adminReports:['التقارير','نسب النجاح والرسوب'],adminTuition:['حساب الأقساط','تكلفة الساعات']};
+  const t=T[page]||['',''];
+  document.getElementById('pageTitle').textContent=t[0];document.getElementById('pageSubtitle').textContent=t[1];
+  document.getElementById('headerBadge').textContent={professor:'هيئة تدريس',student:'طالب',admin:'مدير'}[state.currentUser.role];
+  const mc=document.getElementById('mainContent');
+  const R={profMaterials:renderProfMaterials,profGrades:renderProfGrades,profAssignments:renderProfAssignments,profFiles:renderProfFiles,studCourses:renderStudCourses,studSchedule:renderStudSchedule,studGrades:renderStudGrades,studMaterials:renderStudMaterials,studAssignments:renderStudAssignments,studGuidance:renderStudGuidance,adminReports:renderAdminReports,adminTuition:renderAdminTuition};
+  if(R[page]) mc.innerHTML=R[page]();
+  if(page==='adminReports') setTimeout(initCharts,100);
+  if(page==='profGrades') setTimeout(renderGradeTable,50);
+  if(page==='profFiles') setTimeout(loadFileTree,100);
+  await updateDBStatus();document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+
+// ================================================================
+// الأستاذ - المواد (رفع بمسار)
+// ================================================================
+function renderProfMaterials(){
+  const myCourses=DB.courses.filter(c=>c.professorId===state.currentUser.id);
+  const myMats=DB.materials.filter(m=>m.professorId===state.currentUser.id);
+  state.pendingFile=null;
+  return `<div class="fade-in space-y-6">
+    <div class="bg-surface border border-primary/20 rounded-xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center shrink-0"><i class="fas fa-folder-tree text-primary"></i></div>
+      <div><div class="text-sm font-bold text-white">المسارات: uploads/materials/اسم_الملف.امتداد</div>
+      <div class="text-xs text-muted"></div></div></div>
+    <div class="data-card p-6">
+      <h3 class="text-base font-bold text-white mb-4"><i class="fas fa-cloud-upload-alt text-primary ml-2"></i>رفع مادة جديدة</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div><label class="block text-xs text-muted mb-1">اسم المادة</label><input id="matName" class="input-field w-full px-3 py-2.5 rounded-xl text-sm" placeholder="مثال: محاضرة 3"></div>
+        <div><label class="block text-xs text-muted mb-1">المقرر</label><select id="matCourse" class="input-field w-full px-3 py-2.5 rounded-xl text-sm">${myCourses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+        <div><label class="block text-xs text-muted mb-1">التصنيف</label><select id="matCategory" class="input-field w-full px-3 py-2.5 rounded-xl text-sm"><option value="محاضرات">محاضرات</option><option value="مراجع">مراجع</option><option value="أمثلة">أمثلة</option><option value="بحوث">بحوث</option><option value="أخرى">أخرى</option></select></div>
+        <div><label class="block text-xs text-muted mb-1">نوع الملف</label><select id="matType" class="input-field w-full px-3 py-2.5 rounded-xl text-sm"><option>PDF</option><option>DOCX</option><option>PPTX</option><option>XLSX</option><option>ZIP</option><option>أخرى</option></select></div></div>
+      <div class="mt-4"><label class="block text-xs text-muted mb-2">اختر الملف <span class="text-danger">*</span></label>
+        <div class="file-drop"><input type="file" id="matFileInput" onchange="handleFileSelect('mat')">
+          <i class="fas fa-cloud-upload-alt text-3xl text-muted mb-2"></i><p class="text-sm text-muted">اضغط أو اسحب الملف</p></div>
+        <div id="matFileInfo" class="hidden"></div>
+        <div id="matProgress" class="hidden upload-progress"><div id="matProgressBar" class="upload-progress-bar" style="width:0%"></div></div></div>
+      <button onclick="handleUploadMaterial()" class="btn-primary px-6 py-2.5 rounded-xl text-sm mt-4"><i class="fas fa-upload ml-2"></i>رفع وتخزين</button></div>
+    <div class="data-card p-6">
+      <h3 class="text-base font-bold text-white mb-4"><i class="fas fa-list text-primary ml-2"></i>المواد (${myMats.length})</h3>
+      <div class="overflow-x-auto"><table class="data-table"><thead><tr><th>المادة</th><th>المقرر</th><th>التصنيف</th><th>الحجم</th><th>المسار</th><th>إجراءات</th></tr></thead>
+      <tbody>${myMats.map(m=>{const c=getCourse(m.courseId);return `<tr>
+        <td><div class="flex items-center gap-2"><i class="fas ${fileIcon(m.type)} text-lg"></i><span>${m.name}</span></div></td>
+        <td>${c?c.name:'-'}</td><td><span class="badge badge-primary">${m.category}</span></td>
+        <td class="text-muted text-xs">${m.size}</td>
+        <td>${m.filePath?`<span class="path-tag"><i class="fas fa-folder-open text-accent ml-1"></i>${m.filePath}</span>`:'<span class="text-xs text-muted">—</span>'}</td>
+        <td><div class="flex gap-2">
+          ${m.filePath?`<button onclick="downloadFromPath('${m.filePath}','${m.name}.${m.type.toLowerCase()}')" class="btn-download px-3 py-1.5 rounded-lg text-xs"><i class="fas fa-download ml-1"></i>تنزيل</button>`:''}
+          <button onclick="handleDeleteMaterial(${m.id})" class="text-danger hover:text-red-400 text-sm px-1"><i class="fas fa-trash-alt"></i></button></div></td></tr>`}).join('')}</tbody></table></div></div></div>`;
+}
+
+function handleFileSelect(prefix){
+  const input=document.getElementById(prefix+'FileInput');const file=input.files[0];if(!file)return;
+  state.pendingFile=file;
+  const info=document.getElementById(prefix+'FileInfo');info.classList.remove('hidden');
+  info.innerHTML=`<div class="file-info"><i class="fas ${fileIcon(getFileExt(file.name))} text-lg"></i><div class="flex-1"><div class="font-semibold text-sm text-white">${file.name}</div><div class="text-xs text-muted">${formatSize(file.size)}</div></div>
+    <button onclick="clearPendingFile('${prefix}')" class="text-danger hover:text-red-400 text-sm"><i class="fas fa-times"></i></button></div>`;
+  if(prefix==='mat'){
+    const sel=document.getElementById('matType');if([...sel.options].some(o=>o.value===getFileExt(file.name)))sel.value=getFileExt(file.name);
+    if(!document.getElementById('matName').value.trim())document.getElementById('matName').value=file.name.replace(/\.[^/.]+$/,'');
+  }
+}
+function clearPendingFile(prefix){state.pendingFile=null;document.getElementById(prefix+'FileInput').value='';document.getElementById(prefix+'FileInfo').classList.add('hidden')}
+
+async function handleUploadMaterial(){
+  const name=document.getElementById('matName').value.trim();
+  if(!name){showToast('يرجى إدخال اسم المادة','error');return}
+  if(!state.pendingFile){showToast('يرجى اختيار ملف','error');return}
+  const cid=parseInt(document.getElementById('matCourse').value);
+  const cat=document.getElementById('matCategory').value;const type=document.getElementById('matType').value;
+  const file=state.pendingFile;const id=state.nextMatId++;
+  // المسار: uploads/materials/اسم_الملف.امتداد
+  const safeFileName = FileStorage.safeName(file.name);
+  const filePath = `uploads/materials/${safeFileName}`;
+  const prog=document.getElementById('matProgress');const bar=document.getElementById('matProgressBar');
+  prog.classList.remove('hidden');bar.style.width='30%';
+  try{
+    bar.style.width='60%';await FileStorage.saveFile(filePath, file);bar.style.width='90%';
+    const fileSize = formatSize(file.size);
+    DB.materials.push({id,courseId:cid,name,category:cat,type,professorId:state.currentUser.id,date:new Date().toISOString().split('T')[0],size:fileSize,filePath});
+    bar.style.width='100%';setTimeout(()=>prog.classList.add('hidden'),500);
+    showToast(`تم التخزين بنجاح في: ${filePath}`);state.pendingFile=null;
+    await updateDBStatus();navigateTo('profMaterials');
+  }catch(err){prog.classList.add('hidden');showToast('خطأ: '+err.message,'error')}
+}
+
+async function handleDeleteMaterial(id){
+  const m=DB.materials.find(x=>x.id===id);
+  showModal('حذف مادة','سيتم حذف الملف من المسار: '+(m?.filePath||'—'),async()=>{
+    if(m?.filePath)try{await FileStorage.deleteFile(m.filePath)}catch(e){}
+    DB.materials=DB.materials.filter(x=>x.id!==id);showToast('تم الحذف','warning');
+    await updateDBStatus();navigateTo('profMaterials');
+  });
+}
+
+// ================================================================
+// الأستاذ - العلامات
+// ================================================================
+function renderProfGrades(){
+  const myCourses=DB.courses.filter(c=>c.professorId===state.currentUser.id);
+  return `<div class="fade-in space-y-6"><div class="data-card p-6"><div class="mb-4"><label class="block text-xs text-muted mb-1">المقرر</label>
+    <select id="gradeCourse" onchange="renderGradeTable()" class="input-field w-full px-3 py-2.5 rounded-xl text-sm">${myCourses.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+    <div id="gradeTableContainer"><p class="text-muted text-sm text-center py-8">اختر مقرراً</p></div></div></div>`;
+}
+function renderGradeTable(){
+  const cid=parseInt(document.getElementById('gradeCourse')?.value);if(!cid)return;
+  const enrolled=DB.enrollments.filter(e=>e.courseId===cid).map(e=>e.studentId);
+  const c=document.getElementById('gradeTableContainer');if(!c)return;
+  if(!enrolled.length){c.innerHTML='<p class="text-muted text-center py-8">لا يوجد طلاب</p>';return}
+  c.innerHTML=`<div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الطالب</th><th>الميدتيرم (30)</th><th>النهائي (40)</th><th>الواجبات (30)</th><th>المجموع</th><th>الحالة</th><th></th></tr></thead>
+  <tbody>${enrolled.map(sid=>{const s=getUser(sid);const g=getGrade(sid,cid);const t=g?calcTotal(g):0;return `<tr><td class="font-semibold">${s?.name||'-'}</td>
+    <td><input type="number" id="m_${sid}_${cid}" min="0" max="30" value="${g?g.midterm:''}" class="input-field w-20 px-2 py-1.5 rounded-lg text-sm text-center"></td>
+    <td><input type="number" id="f_${sid}_${cid}" min="0" max="40" value="${g?g.final:''}" class="input-field w-20 px-2 py-1.5 rounded-lg text-sm text-center"></td>
+    <td><input type="number" id="a_${sid}_${cid}" min="0" max="30" value="${g?g.assignments:''}" class="input-field w-20 px-2 py-1.5 rounded-lg text-sm text-center"></td>
+    <td class="font-bold ${t>=50?'text-success':'text-danger'}">${t||'-'}</td>
+    <td>${t?`<span class="badge ${t>=50?'badge-success':'badge-danger'}">${passStatus(t)}</span>`:'-'}</td>
+    <td><button onclick="handleSetGrade(${sid},${cid})" class="btn-primary px-3 py-1.5 rounded-lg text-xs">حفظ</button></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function handleSetGrade(sid,cid){
+  const m=parseFloat(document.getElementById(`m_${sid}_${cid}`).value)||0;const f=parseFloat(document.getElementById(`f_${sid}_${cid}`).value)||0;const a=parseFloat(document.getElementById(`a_${sid}_${cid}`).value)||0;
+  if(m>30||f>40||a>30){showToast('قيم غير صحيحة','error');return}
+  const ex=DB.grades.find(g=>g.studentId===sid&&g.courseId===cid);
+  if(ex){ex.midterm=m;ex.final=f;ex.assignments=a}else DB.grades.push({studentId:sid,courseId:cid,midterm:m,final:f,assignments:a});
+  showToast('تم الحفظ');renderGradeTable();
+}
+
+// ================================================================
+// الأستاذ - الواجبات
+// ================================================================
+function renderProfAssignments(){
+  const myAssign=DB.assignments.filter(a=>a.professorId===state.currentUser.id);state.pendingFile=null;
+  return `<div class="fade-in space-y-6">
+    <div class="data-card p-6">
+      <h3 class="text-base font-bold text-white mb-4"><i class="fas fa-plus-circle text-primary ml-2"></i>إنشاء واجب</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-xs text-muted mb-1">العنوان</label><input id="assignTitle" class="input-field w-full px-3 py-2.5 rounded-xl text-sm"></div>
+        <div><label class="block text-xs text-muted mb-1">المقرر</label><select id="assignCourse" class="input-field w-full px-3 py-2.5 rounded-xl text-sm">${DB.courses.filter(c=>c.professorId===state.currentUser.id).map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+        <div><label class="block text-xs text-muted mb-1">تاريخ التسليم</label><input id="assignDue" type="date" class="input-field w-full px-3 py-2.5 rounded-xl text-sm"></div>
+        <div><label class="block text-xs text-muted mb-1">الدرجة العظمى</label><input id="assignMax" type="number" value="30" class="input-field w-full px-3 py-2.5 rounded-xl text-sm"></div></div>
+      <div class="mt-4"><label class="block text-xs text-muted mb-2">ملف الواجب (مسار: uploads/assignments/)</label>
+        <div class="file-drop"><input type="file" id="assignFileInput" onchange="handleFileSelect('assign')"><i class="fas fa-paperclip text-2xl text-muted mb-2"></i><p class="text-sm text-muted">اضغط لرفع ملف الواجب</p></div>
+        <div id="assignFileInfo" class="hidden"></div>
+        <div id="assignProgress" class="hidden upload-progress"><div id="assignProgressBar" class="upload-progress-bar" style="width:0%"></div></div></div>
+      <button onclick="handleCreateAssignment()" class="btn-primary px-6 py-2.5 rounded-xl text-sm mt-4"><i class="fas fa-plus ml-2"></i>إضافة</button></div>
+    ${myAssign.map(a=>{const c=getCourse(a.courseId);const subs=DB.submissions.filter(s=>s.assignmentId===a.id);return `<div class="data-card p-6">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+        <div class="flex-1"><h4 class="font-bold text-white">${a.title}</h4>
+          <div class="flex flex-wrap gap-3 mt-1 text-xs text-muted"><span><i class="fas fa-book ml-1"></i>${c?.name}</span><span><i class="fas fa-clock ml-1"></i>${a.dueDate}</span><span><i class="fas fa-users ml-1"></i>${subs.length} تسليم</span></div>
+          ${a.filePath?`<div class="mt-2"><span class="path-tag"><i class="fas fa-folder-open text-accent ml-1"></i>${a.filePath}</span></div>`:''}</div>
+        <div class="flex gap-2 shrink-0">
+          ${a.filePath?`<button onclick="downloadFromPath('${a.filePath}','${a.fileName}')" class="btn-download px-3 py-1.5 rounded-lg text-xs"><i class="fas fa-download ml-1"></i>ملف الواجب</button>`:''}
+          <button onclick="handleDeleteAssignment(${a.id})" class="text-danger hover:text-red-400 text-sm px-2 py-1.5 border border-danger/30 rounded-lg"><i class="fas fa-trash-alt"></i></button></div></div>
+      ${subs.length?`<div class="bg-bg rounded-xl overflow-hidden"><div class="px-4 py-2 bg-surface border-b border-border text-xs font-bold text-muted">حلول الطلاب</div>
+        <div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الطالب</th><th>الملف</th><th>المسار</th><th>العلامة</th><th>تنزيل</th></tr></thead>
+        <tbody>${subs.map(s=>{const st=getUser(s.studentId);return `<tr><td class="font-semibold">${st?.name||'-'}</td>
+          <td><i class="fas ${fileIcon(getFileExt(s.fileName))} ml-1"></i><span class="text-xs">${s.fileName}</span></td>
+          <td>${s.filePath?`<span class="path-tag">${s.filePath}</span>`:'<span class="text-xs text-muted">—</span>'}</td>
+          <td class="font-bold ${s.grade!==null?(s.grade>=a.maxGrade*0.6?'text-success':'text-danger'):'text-muted'}">${s.grade!==null?s.grade+'/'+a.maxGrade:'—'}</td>
+          <td>${s.filePath?`<button onclick="downloadFromPath('${s.filePath}','${s.fileName}')" class="btn-download px-2 py-1 rounded-lg text-xs"><i class="fas fa-download"></i></button>`:'—'}</td></tr>`}).join('')}</tbody></table></div></div>`
+      :'<p class="text-muted text-sm text-center py-6 bg-bg rounded-xl">لم يتم تسليم أي حل</p>'}</div>`}).join('')}</div>`;
+}
+
+async function handleCreateAssignment(){
+  const title=document.getElementById('assignTitle').value.trim();if(!title){showToast('أدخل عنوان','error');return}
+  const cid=parseInt(document.getElementById('assignCourse').value);const due=document.getElementById('assignDue').value;const maxG=parseInt(document.getElementById('assignMax').value)||30;
+  if(!due){showToast('حدد تاريخ التسليم','error');return}
+  const prog=document.getElementById('assignProgress');const bar=document.getElementById('assignProgressBar');prog.classList.remove('hidden');bar.style.width='30%';
+  try{const id=state.nextAssignId++;bar.style.width='60%';
+    let filePath=null,fileName='';
+    if(state.pendingFile){fileName=state.pendingFile.name;filePath=`uploads/assignments/${FileStorage.safeName(fileName)}`;await FileStorage.saveFile(filePath,state.pendingFile)}
+    bar.style.width='90%';DB.assignments.push({id,courseId:cid,title,professorId:state.currentUser.id,dueDate:due,maxGrade:maxG,filePath,fileName});
+    bar.style.width='100%';setTimeout(()=>prog.classList.add('hidden'),500);
+    showToast(filePath?`تم التخزين في: ${filePath}`:'تم الإنشاء');state.pendingFile=null;
+    await updateDBStatus();navigateTo('profAssignments');
+  }catch(err){prog.classList.add('hidden');showToast('خطأ: '+err.message,'error')}
+}
+
+async function handleDeleteAssignment(id){
+  const a=DB.assignments.find(x=>x.id===id);
+  showModal('حذف واجب','سيتم حذف الملف وجميع الحلول المخزنة.',async()=>{
+    if(a?.filePath)try{await FileStorage.deleteFile(a.filePath)}catch(e){}
+    for(const s of DB.submissions.filter(x=>x.assignmentId===id)){if(s.filePath)try{await FileStorage.deleteFile(s.filePath)}catch(e){}}
+    DB.assignments=DB.assignments.filter(x=>x.id!==id);DB.submissions=DB.submissions.filter(s=>s.assignmentId!==id);
+    showToast('تم الحذف','warning');await updateDBStatus();navigateTo('profAssignments');
+  });
+}
+
+// ================================================================
+// الأستاذ - متصفح الملفات
+// ================================================================
+function renderProfFiles(){
+  return `<div class="fade-in space-y-6">
+    <div class="bg-surface border border-primary/20 rounded-xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center shrink-0"><i class="fas fa-sitemap text-primary"></i></div>
+      <div><div class="text-sm font-bold text-white">شجرة ملفات المشروع</div>
+      <div class="text-xs text-muted">عرض كل الملفات المخزنة بمساراتها الحقيقية داخل المجلدات</div></div></div>
+    <div class="data-card p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-white"><i class="fas fa-folder-tree text-accent ml-2"></i>uploads/</h3>
+        <button onclick="loadFileTree()" class="btn-secondary px-4 py-2 rounded-lg text-xs"><i class="fas fa-sync-alt ml-1"></i>تحديث</button></div>
+      <div id="fileTreeContainer" class="bg-bg rounded-xl p-4 min-h-[200px] max-h-[500px] overflow-y-auto border border-border">
+        <p class="text-muted text-sm text-center py-8"><i class="fas fa-spinner fa-spin ml-2"></i>جاري تحميل شجرة الملفات...</p></div></div></div>`;
+}
+
+async function loadFileTree(){
+  const container=document.getElementById('fileTreeContainer');if(!container)return;
+  try{
+    const tree=await FileStorage.listTree();
+    if(!tree.length){container.innerHTML='<p class="text-muted text-sm text-center py-8"><i class="fas fa-folder-open text-3xl text-muted/30 block mb-2"></i>لا توجد ملفات مخزنة بعد.<br><span class="text-xs">ارفع ملفات من صفحة المواد أو الواجبات وستظهر هنا.</span></p>';return}
+    container.innerHTML=renderTree(tree);
+  }catch(err){container.innerHTML=`<p class="text-danger text-sm text-center py-8">خطأ: ${err.message}</p>`}
+}
+
+// ================================================================
+// الطالب - صفحات
+// ================================================================
+function renderStudCourses(){
+  const u=state.currentUser;const enrolled=getStudentCourses(u.id);
+  const available=DB.courses.filter(c=>c.year===u.year&&(c.branch===u.branch||c.branch==='عام')).filter(c=>!isEnrolled(u.id,c.id));
+  return `<div class="fade-in space-y-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="stat-card teal p-4"><div class="text-2xl font-bold text-primary">${enrolled.length}</div><div class="text-xs text-muted mt-1">مسجلة</div></div>
+      <div class="stat-card amber p-4"><div class="text-2xl font-bold text-accent">${enrolled.reduce((s,c)=>s+c.hours,0)}</div><div class="text-xs text-muted mt-1">ساعة/أسبوع</div></div>
+      <div class="stat-card green p-4"><div class="text-2xl font-bold text-success">${available.length}</div><div class="text-xs text-muted mt-1">متاحة</div></div>
+      <div class="stat-card red p-4"><div class="text-lg font-bold text-white">${u.branch}</div><div class="text-xs text-muted mt-1">الفرع</div></div></div>
+    <div class="data-card p-6"><h3 class="text-base font-bold text-white mb-4"><i class="fas fa-check-circle text-success ml-2"></i>المسجلة</h3>
+      ${enrolled.length?`<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${enrolled.map(c=>`<div class="bg-bg border border-border rounded-xl p-4"><div class="flex items-start justify-between"><div>
+        <h4 class="font-bold text-white text-sm">${c.name}</h4><p class="text-xs text-primary mt-1"><i class="fas fa-user-tie ml-1"></i>${getProfName(c.professorId)}</p>
+        <div class="flex gap-3 mt-2 text-xs text-muted"><span>${c.hours} ساعة</span><span class="badge badge-primary">${c.category}</span></div>
+        <div class="text-xs text-muted mt-1"><i class="fas fa-map-marker-alt ml-1"></i>${c.schedule.day} | ${c.schedule.time} | ${c.schedule.hall}</div></div>
+        <button onclick="handleDropCourse(${c.id})" class="btn-danger px-3 py-1.5 rounded-lg text-xs shrink-0">انسحاب</button></div></div>`).join('')}</div>`:'<p class="text-muted text-center py-8">لم تسجل</p>'}</div>
+    ${available.length?`<div class="data-card p-6"><h3 class="text-base font-bold text-white mb-4"><i class="fas fa-plus-circle text-accent ml-2"></i>متاحة</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${available.map(c=>`<div class="bg-bg border border-border rounded-xl p-4"><div class="flex items-start justify-between"><div>
+        <h4 class="font-bold text-white text-sm">${c.name}</h4><p class="text-xs text-primary mt-1"><i class="fas fa-user-tie ml-1"></i>${getProfName(c.professorId)}</p>
+        <div class="flex gap-3 mt-2 text-xs text-muted"><span>${c.hours} ساعة</span></div></div>
+        <button onclick="handleEnrollCourse(${c.id})" class="btn-accent px-3 py-1.5 rounded-lg text-xs shrink-0">تسجيل</button></div></div>`).join('')}</div></div>`:''}</div>`;
+}
+function handleEnrollCourse(cid){DB.enrollments.push({studentId:state.currentUser.id,courseId:cid});showToast('تم التسجيل');navigateTo('studCourses')}
+function handleDropCourse(cid){showModal('انسحاب','هل أنت متأكد؟',()=>{DB.enrollments=DB.enrollments.filter(e=>!(e.studentId===state.currentUser.id&&e.courseId===cid));showToast('تم الانسحاب','warning');navigateTo('studCourses')})}
+
+function renderStudSchedule(){
+  const courses=getStudentCourses(state.currentUser.id);const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];const slots=['09:00-11:00','11:00-13:00','13:00-15:00','15:00-17:00'];
+  return `<div class="fade-in"><div class="data-card p-6"><div class="overflow-x-auto"><table class="w-full" style="min-width:700px">
+    <thead><tr><th class="text-muted text-xs font-semibold pb-3 px-2 text-right w-28">الوقت</th>${days.map(d=>`<th class="text-muted text-xs font-semibold pb-3 px-2 text-center">${d}</th>`).join('')}</tr></thead>
+    <tbody>${slots.map(slot=>`<tr><td class="text-xs text-muted py-2 px-2 font-mono">${slot}</td>${days.map(day=>{
+      const c=courses.find(co=>co.schedule.day===day&&co.schedule.time===slot);
+      return `<td class="p-2"><div class="schedule-cell ${c?'has-course':''}">${c?`<div class="text-xs font-bold text-primary">${c.name}</div><div class="text-[10px] text-muted mt-1"><i class="fas fa-user-tie ml-1"></i>${getProfName(c.professorId)}</div><div class="text-[10px] text-muted"><i class="fas fa-map-marker-alt ml-1"></i>${c.schedule.hall}</div>`:''}</div></td>`}).join('')}</tr>`).join('')}</tbody></table></div></div></div>`;
+}
+
+function renderStudGrades(){
+  const courses=getStudentCourses(state.currentUser.id);
+  const gd=courses.map(c=>({course:c,grade:getGrade(state.currentUser.id,c.id),total:calcTotal(getGrade(state.currentUser.id,c.id))}));
+  const passed=gd.filter(g=>g.total>=50).length,failed=gd.filter(g=>g.total>0&&g.total<50).length;
+  const avg=gd.filter(g=>g.total>0);const avgVal=avg.length?Math.round(avg.reduce((s,g)=>s+g.total,0)/avg.length):0;
+  return `<div class="fade-in space-y-6"><div class="grid grid-cols-3 gap-4">
+    <div class="stat-card teal p-4"><div class="text-2xl font-bold text-primary">${avgVal}</div><div class="text-xs text-muted mt-1">المعدل</div></div>
+    <div class="stat-card green p-4"><div class="text-2xl font-bold text-success">${passed}</div><div class="text-xs text-muted mt-1">ناجح</div></div>
+    <div class="stat-card red p-4"><div class="text-2xl font-bold text-danger">${failed}</div><div class="text-xs text-muted mt-1">راسب</div></div></div>
+    <div class="data-card p-6"><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>المادة</th><th>الدكتور</th><th>م</th><th>ن</th><th>و</th><th>المجموع</th><th>الحالة</th></tr></thead>
+    <tbody>${gd.map(g=>`<tr><td class="font-semibold">${g.course.name}</td><td class="text-primary text-xs">${getProfName(g.course.professorId)}</td>
+      <td>${g.grade?g.grade.midterm:'-'}</td><td>${g.grade?g.grade.final:'-'}</td><td>${g.grade?g.grade.assignments:'-'}</td>
+      <td class="font-bold ${g.total>=50?'text-success':g.total>0?'text-danger':'text-muted'}">${g.total||'-'}</td>
+      <td>${g.total?`<span class="badge ${g.total>=50?'badge-success':'badge-danger'}">${passStatus(g.total)}</span>`:'<span class="badge badge-warning">—</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+}
+
+function renderStudMaterials(){
+  const courses=getStudentCourses(state.currentUser.id);const cids=courses.map(c=>c.id);
+  const mats=DB.materials.filter(m=>cids.includes(m.courseId));const grouped={};
+  mats.forEach(m=>{if(!grouped[m.courseId])grouped[m.courseId]=[];grouped[m.courseId].push(m)});
+  return `<div class="fade-in space-y-6">
+    <div class="bg-surface border border-primary/20 rounded-xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center shrink-0"><i class="fas fa-folder-tree text-primary"></i></div>
+      <div><div class="text-sm font-bold text-white">ملفات مخزنة بمسارات حقيقية</div><div class="text-xs text-muted">الملفات عليها مسار مثل uploads/materials/ وتبقى حتى بعد إغلاق المتصفح</div></div></div>
+    ${Object.keys(grouped).map(cid=>{const c=getCourse(parseInt(cid));return `<div class="data-card p-6">
+      <div class="flex items-center gap-3 mb-4 pb-3 border-b border-border">
+        <div class="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center"><i class="fas fa-book text-primary text-sm"></i></div>
+        <div><h4 class="font-bold text-white text-sm">${c?.name||''}</h4><p class="text-xs text-primary"><i class="fas fa-user-tie ml-1"></i>${c?getProfName(c.professorId):''}</p></div>
+        <span class="badge badge-primary mr-auto">${grouped[cid].length}</span></div>
+      <div class="space-y-2">${grouped[cid].map(m=>`<div class="flex flex-col sm:flex-row sm:items-center justify-between bg-bg rounded-xl px-4 py-3 gap-2">
+        <div class="flex items-center gap-3"><i class="fas ${fileIcon(m.type)} text-xl"></i>
+          <div><div class="text-sm font-semibold">${m.name}</div><div class="text-xs text-muted">${m.date} | ${m.category} | ${m.size}</div>
+          ${m.filePath?`<div class="mt-1"><span class="path-tag"><i class="fas fa-folder-open text-accent ml-1"></i>${m.filePath}</span></div>`:''}</div></div>
+        ${m.filePath?`<button onclick="downloadFromPath('${m.filePath}','${m.name}.${m.type.toLowerCase()}')" class="btn-download px-3 py-1.5 rounded-lg text-xs shrink-0"><i class="fas fa-download ml-1"></i>تنزيل</button>`:`<span class="badge badge-warning text-xs shrink-0">غير متاح</span>`}
+      </div>`).join('')}</div></div>`}).join('')}</div>`;
+}
+
+function renderStudAssignments(){
+  const u=state.currentUser;const courses=getStudentCourses(u.id);const cids=courses.map(c=>c.id);
+  const assigns=DB.assignments.filter(a=>cids.includes(a.courseId));state.pendingFile=null;
+  return `<div class="fade-in space-y-6">
+    <div class="data-card p-6">
+      <h3 class="text-base font-bold text-white mb-4"><i class="fas fa-upload text-primary ml-2"></i>تسليم واجب</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-xs text-muted mb-1">الواجب</label><select id="subAssign" class="input-field w-full px-3 py-2.5 rounded-xl text-sm">${assigns.map(a=>`<option value="${a.id}">${a.title}</option>`).join('')}</select></div>
+        <div><label class="block text-xs text-muted mb-2">ملف الحل (مسار: uploads/submissions/)</label>
+          <div class="file-drop !py-4"><input type="file" id="subFileInput" onchange="handleFileSelect('sub')"><i class="fas fa-file-upload text-2xl text-muted mb-1"></i><p class="text-xs text-muted">اختر ملف</p></div></div></div>
+      <div id="subFileInfo" class="hidden mt-2"></div>
+      <div id="subProgress" class="hidden upload-progress"><div id="subProgressBar" class="upload-progress-bar" style="width:0%"></div></div>
+      <button onclick="handleUploadSubmission()" class="btn-primary px-6 py-2.5 rounded-xl text-sm mt-4"><i class="fas fa-paper-plane ml-2"></i>تسليم</button></div>
+    ${assigns.map(a=>{const c=getCourse(a.courseId);const mySub=DB.submissions.find(s=>s.assignmentId===a.id&&s.studentId===u.id);return `<div class="data-card p-5">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+        <div class="flex-1"><h4 class="font-bold text-white text-sm">${a.title}</h4>
+          <div class="flex flex-wrap gap-3 mt-1 text-xs text-muted"><span>${c?.name||''}</span><span>${a.dueDate}</span><span>${a.maxGrade} درجة</span></div>
+          ${mySub?.filePath?`<div class="mt-2"><span class="path-tag"><i class="fas fa-folder-open text-accent ml-1"></i>${mySub.filePath}</span></div>`:''}</div>
+        <div class="flex flex-col items-end gap-2 shrink-0">
+          ${mySub?`<span class="badge ${mySub.grade!==null?(mySub.grade>=a.maxGrade*0.6?'badge-success':'badge-danger'):'badge-warning'}">${mySub.grade!==null?mySub.grade+'/'+a.maxGrade:'قيد المراجعة'}</span>
+            ${mySub.filePath?`<button onclick="downloadFromPath('${mySub.filePath}','${mySub.fileName}')" class="btn-download px-2 py-1 rounded-lg text-[10px]"><i class="fas fa-download ml-1"></i>تنزيل حلّي</button>`:''}`:'<span class="badge badge-danger">لم تسلم</span>'}
+          ${a.filePath?`<button onclick="downloadFromPath('${a.filePath}','${a.fileName}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs"><i class="fas fa-download ml-1"></i>ملف الواجب</button>`:''}</div></div></div>`}).join('')}</div>`;
+}
+
+async function handleUploadSubmission(){
+  const aid=parseInt(document.getElementById('subAssign').value);
+  if(!state.pendingFile){showToast('اختر ملف الحل','error');return}
+  const exists=DB.submissions.find(s=>s.assignmentId===aid&&s.studentId===state.currentUser.id);
+  if(exists){showToast('سلمت هذا الواجب مسبقاً','warning');return}
+  const prog=document.getElementById('subProgress');const bar=document.getElementById('subProgressBar');prog.classList.remove('hidden');bar.style.width='30%';
+  try{const id=state.nextSubId++;bar.style.width='60%';
+    const filePath=`uploads/submissions/${FileStorage.safeName(state.pendingFile.name)}`;
+    await FileStorage.saveFile(filePath,state.pendingFile);bar.style.width='90%';
+    DB.submissions.push({id,assignmentId:aid,studentId:state.currentUser.id,fileName:state.pendingFile.name,date:new Date().toISOString().split('T')[0],grade:null,filePath,size:formatSize(state.pendingFile.size)});
+    bar.style.width='100%';setTimeout(()=>prog.classList.add('hidden'),500);
+    showToast(`تم التخزين في: ${filePath}`);state.pendingFile=null;
+    await updateDBStatus();navigateTo('studAssignments');
+  }catch(err){prog.classList.add('hidden');showToast('خطأ: '+err.message,'error')}
+}
+
+// ================================================================
+// الإرشاد الأكاديمي
+// ================================================================
+function renderStudGuidance(){
+  const u=state.currentUser;
+  if(!state.chatHistory.length) state.chatHistory=[{role:'ai',text:`مرحباً ${u.name}! أنا مساعدك الأكاديمي 👋\n\nاسألني عن:\n• نظام الساعات\n• مواد السنة الأولى\n• فرعك (${u.branch})\n• كيف تختار المواد\n• المعدل والرسوم`}];
+  return `<div class="fade-in flex flex-col" style="height:calc(100vh - 180px)">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 shrink-0">
+      <button onclick="askQuick('شو هو نظام الساعات؟')" class="data-card p-3 text-center hover:border-primary/40 cursor-pointer"><i class="fas fa-clock text-primary text-lg mb-1"></i><div class="text-xs text-muted">نظام الساعات</div></button>
+      <button onclick="askQuick('شو هي مواد السنة الأولى؟')" class="data-card p-3 text-center hover:border-accent/40 cursor-pointer"><i class="fas fa-list text-accent text-lg mb-1"></i><div class="text-xs text-muted">مواد السنة الأولى</div></button>
+      <button onclick="askQuick('أخبرني عن فرعي')" class="data-card p-3 text-center hover:border-success/40 cursor-pointer"><i class="fas fa-code-branch text-success text-lg mb-1"></i><div class="text-xs text-muted">الفرع</div></button>
+      <button onclick="askQuick('كيف أختار المواد؟')" class="data-card p-3 text-center hover:border-warning/40 cursor-pointer"><i class="fas fa-lightbulb text-warning text-lg mb-1"></i><div class="text-xs text-muted">نصائح</div></button></div>
+    <div class="data-card flex-1 flex flex-col overflow-hidden">
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3">${state.chatHistory.map(m=>`<div class="flex ${m.role==='user'?'justify-start':'justify-end'}"><div class="chat-bubble ${m.role==='user'?'chat-user':'chat-ai'}" style="white-space:pre-line">${m.text}</div></div>`).join('')}</div>
+      <div class="p-3 border-t border-border flex gap-2"><input id="chatInput" type="text" class="input-field flex-1 px-4 py-2.5 rounded-xl text-sm" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()" class="btn-primary px-5 py-2.5 rounded-xl text-sm"><i class="fas fa-paper-plane"></i></button></div></div></div>`;
+}
+function askQuick(q){document.getElementById('chatInput').value=q;sendChat()}
+function sendChat(){
+  const input=document.getElementById('chatInput');const text=input.value.trim();if(!text)return;
+  state.chatHistory.push({role:'user',text});input.value='';const c=document.getElementById('chatMessages');
+  c.innerHTML+=`<div class="flex justify-start"><div class="chat-bubble chat-user" style="white-space:pre-line">${text}</div></div>`;
+  c.innerHTML+=`<div id="typingIndicator" class="flex justify-end"><div class="chat-bubble chat-ai"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>`;
+  c.scrollTop=c.scrollHeight;
+  setTimeout(()=>{const ti=document.getElementById('typingIndicator');if(ti)ti.remove();const r=getAIResponse(text);state.chatHistory.push({role:'ai',text:r});c.innerHTML+=`<div class="flex justify-end"><div class="chat-bubble chat-ai" style="white-space:pre-line">${r}</div></div>`;c.scrollTop=c.scrollHeight},800+Math.random()*700);
+}
+function getAIResponse(msg){
+  const u=state.currentUser;const l=msg.toLowerCase();
+  if(l.includes('ساعات'))return`نظام الساعات 📚\nكل مادة = ساعات محاضرة/أسبوع\nالحدود: 12-18 ساعة بالفصل`;
+  if((l.includes('اولى')||l.includes('أولى'))&&l.includes('ماد'))return`عامة: فيزياء(2س), حاسوبية(2س), إنجليزي(2س)\nبرمجيات: برمجة1(3س), رياضيات1(3س)\nمدنية: مقاومة مواد(3س), رسم هندسي(2س)`;
+  if(l.includes('فرع')||l.includes('تخصص')){if(u.branch.includes('برمج'))return`فرعك: هندسة البرمجيات 💻\nبرمجة، قواعد بيانات، ذكاء اصطناعي...`;if(u.branch.includes('مدني'))return`فرعك: الهندسة المدنية 🏗️\nتصميم منشآت، مساحة، مشاريع...`;return`فرعك: ${u.branch}`}
+  if(l.includes('اختيار')||l.includes('نصائح'))return`1. ابدأ بالإجبارية\n2. وازن الصعوبة\n3. راعِ التسلسل\n4. لا تتحمل أكثر من قدرتك`;
+  if(l.includes('اجباري')||l.includes('اختياري'))return`إجباري: لازم تأخذها\nاختياري: حسب اهتمامك (تبدأ بالسنة الثانية)`;
+  if(l.includes('معدل')||l.includes('gpa'))return`الميدتيرم 30 | النهائي 40 | الواجبات 30\n90+: ممتاز | 80+: جيد جداً | 70+: جيد | 60+: مقبول`;
+  if(l.includes('رسوم')||l.includes('قسط')||l.includes('سعر'))return`القسط = ساعات × سعر الساعة\nمثال: 13 × 5000 = 65,000 ل.س`;
+  if(l.includes('مرحب')||l.includes('هلا'))return`أهلاً! 😊 شو بدك تسأل؟`;
+  if(l.includes('شكر')||l.includes('تسلم'))return`العفو! بالتوفيق!`;
+  return`جرب: نظام الساعات، مواد السنة الأولى، فرعك، المعدل، الرسوم...`;
+}
+
+// ================================================================
+// المدير
+// ================================================================
+function renderAdminReports(){
+  return `<div class="fade-in space-y-6"><div class="data-card p-6"><div class="mb-4"><label class="block text-xs text-muted mb-1">المادة</label>
+    <select id="reportCourse" onchange="updateReport()" class="input-field w-full px-3 py-2.5 rounded-xl text-sm">${DB.courses.map(c=>`<option value="${c.id}">${c.name} — ${getProfName(c.professorId)}</option>`).join('')}</select></div>
+    <div id="reportContent"></div></div></div>`;
+}
+function updateReport(){
+  const cid=parseInt(document.getElementById('reportCourse').value);const enrolled=DB.enrollments.filter(e=>e.courseId===cid).map(e=>e.studentId);
+  const gd=enrolled.map(sid=>({student:getUser(sid),grade:getGrade(sid,cid)}));const graded=gd.filter(g=>g.grade);
+  const passed=graded.filter(g=>calcTotal(g.grade)>=50).length,failed=graded.filter(g=>calcTotal(g.grade)<50).length,noGrade=enrolled.length-graded.length;
+  document.getElementById('reportContent').innerHTML=`
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stat-card teal p-4"><div class="text-2xl font-bold text-primary">${enrolled.length}</div><div class="text-xs text-muted mt-1">إجمالي</div></div>
+      <div class="stat-card green p-4"><div class="text-2xl font-bold text-success">${passed}</div><div class="text-xs text-muted mt-1">ناجح (${graded.length?Math.round(passed/graded.length*100):0}%)</div></div>
+      <div class="stat-card red p-4"><div class="text-2xl font-bold text-danger">${failed}</div><div class="text-xs text-muted mt-1">راسب (${graded.length?Math.round(failed/graded.length*100):0}%)</div></div>
+      <div class="stat-card amber p-4"><div class="text-2xl font-bold text-accent">${noGrade}</div><div class="text-xs text-muted mt-1">لم يُرصد</div></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="data-card p-4"><canvas id="pieChart" height="200"></canvas></div>
+      <div class="data-card p-4"><canvas id="barChart" height="200"></canvas></div></div>
+    <div class="data-card p-4"><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الطالب</th><th>م</th><th>ن</th><th>و</th><th>المجموع</th><th>الحالة</th></tr></thead>
+    <tbody>${gd.map(g=>{const t=g.grade?calcTotal(g.grade):0;return`<tr><td class="font-semibold">${g.student?.name||'-'}</td><td>${g.grade?g.grade.midterm:'-'}</td><td>${g.grade?g.grade.final:'-'}</td><td>${g.grade?g.grade.assignments:'-'}</td>
+      <td class="font-bold ${t>=50?'text-success':t>0?'text-danger':'text-muted'}">${t||'-'}</td>
+      <td>${t?`<span class="badge ${t>=50?'badge-success':'badge-danger'}">${passStatus(t)}</span>`:'—'}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  setTimeout(()=>{Chart.helpers.each(Chart.instances,i=>i.destroy());
+    const pc=document.getElementById('pieChart')?.getContext('2d');const bc=document.getElementById('barChart')?.getContext('2d');
+    if(pc)new Chart(pc,{type:'doughnut',data:{labels:['ناجح','راسب','لم يُرصد'],datasets:[{data:[passed,failed,noGrade],backgroundColor:['#22C55E','#EF4444','#F59E0B'],borderWidth:0,borderRadius:4}]},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#6B7D95',font:{family:'Cairo'}}}},cutout:'65%'}});
+    if(bc){const r=['0-49','50-59','60-69','70-79','80-89','90-100'];const cn=r.map((_,i)=>{const mn=i===0?0:i*10,mx=i===0?49:i*10+9;return graded.filter(g=>{const t=calcTotal(g.grade);return t>=mn&&t<=mx}).length});
+    new Chart(bc,{type:'bar',data:{labels:r,datasets:[{data:cn,backgroundColor:['#EF4444','#F59E0B','#FFB74D','#00BFA6','#22C55E','#10B981'],borderRadius:6,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#6B7D95',font:{family:'Cairo'}},grid:{display:false}},y:{ticks:{color:'#6B7D95',font:{family:'Cairo'},stepSize:1},grid:{color:'#1E2D45'}}}}})}},50);
+}
+
+function renderAdminTuition(){
+  const students=DB.users.filter(u=>u.role==='student');
+  return `<div class="fade-in space-y-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="stat-card teal p-4"><div class="text-2xl font-bold text-primary">${students.length}</div><div class="text-xs text-muted mt-1">طلاب</div></div>
+      <div class="stat-card amber p-4"><div class="text-2xl font-bold text-accent">${Math.round(students.reduce((s,st)=>s+st.hourlyRate,0)/students.length).toLocaleString()}</div><div class="text-xs text-muted mt-1">متوسط سعر الساعة</div></div>
+      <div class="stat-card green p-4"><div class="text-2xl font-bold text-success">${students.reduce((s,st)=>{return s+getStudentCourses(st.id).reduce((a,c)=>a+c.hours,0)*st.hourlyRate},0).toLocaleString()}</div><div class="text-xs text-muted mt-1">إجمالي</div></div></div>
+    <div class="data-card p-6"><div class="overflow-x-auto"><table class="data-table"><thead><tr><th>الطالب</th><th>الفرع</th><th>سعر/ساعة</th><th>ساعات</th><th>القسط</th></tr></thead>
+    <tbody>${students.map(s=>{const c=getStudentCourses(s.id);const th=c.reduce((a,x)=>a+x.hours,0);return`<tr>
+      <td class="font-semibold">${s.name}</td><td><span class="badge badge-primary">${s.branch}</span></td><td>${s.hourlyRate.toLocaleString()}</td><td class="font-bold text-primary">${th}</td>
+      <td class="font-bold text-accent text-lg">${(th*s.hourlyRate).toLocaleString()} ل.س</td></tr>`}).join('')}</tbody></table></div></div></div>`;
+}
+
+// ================================================================
+// تشغيل
+// ================================================================
+async function initApp(){ await FileStorage.init() }
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='loginPassword')handleLogin()});
+initApp();
+</script>
+</body>
+</html>
